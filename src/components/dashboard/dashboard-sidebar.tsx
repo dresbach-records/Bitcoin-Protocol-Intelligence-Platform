@@ -11,6 +11,8 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 
+// This component is no longer used in the dashboard layout.
+
 const navItems = [
   { href: '/dashboard', label: 'Protocol Health', icon: LayoutDashboard },
   { href: '/dashboard/network-status', label: 'Network Status', icon: GanttChartSquare },
