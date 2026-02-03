@@ -153,3 +153,85 @@ export const forkEvents: ForkEvent[] = [
     { id: 'fork-1', depth: 1, detected: '3 hours ago', winningHash: '00...a4f2', losingHash: '00...b8e1' },
     { id: 'fork-2', depth: 2, detected: '2 days ago', winningHash: '00...c1d9', losingHash: '00...e5a3' },
 ];
+
+// New data for Economic Intelligence page
+export type UtxoDistribution = {
+  range: string;
+  count: number;
+};
+
+export const utxoDistributionData: UtxoDistribution[] = [
+    { range: '< 1k sats', count: 18000000 },
+    { range: '1k - 10k', count: 25000000 },
+    { range: '10k - 100k', count: 15000000 },
+    { range: '100k - 1M', count: 8000000 },
+    { range: '1M - 10M', count: 4500000 },
+    { range: '10M - 100M', count: 1200000 },
+    { range: '> 0.1 BTC', count: 600000 },
+];
+
+export type FeeEstimate = {
+  time: string;
+  nextBlock: number;
+  oneHour: number;
+  sixHours: number;
+};
+
+export const feeEstimateData: FeeEstimate[] = [
+    { time: '-6h', nextBlock: 120, oneHour: 80, sixHours: 50 },
+    { time: '-5h', nextBlock: 110, oneHour: 75, sixHours: 48 },
+    { time: '-4h', nextBlock: 130, oneHour: 90, sixHours: 55 },
+    { time: '-3h', nextBlock: 150, oneHour: 100, sixHours: 60 },
+    { time: '-2h', nextBlock: 140, oneHour: 95, sixHours: 58 },
+    { time: '-1h', nextBlock: 160, oneHour: 110, sixHours: 65 },
+    { time: 'Now', nextBlock: 155, oneHour: 105, sixHours: 62 },
+];
+
+
+export type FeeTier = {
+    priority: 'High' | 'Medium' | 'Low' | 'No Priority';
+    rate: string;
+    description: string;
+};
+
+export const currentFeeTiers: FeeTier[] = [
+    { priority: 'High', rate: '150-165 sat/vB', description: 'Likely next block' },
+    { priority: 'Medium', rate: '100-115 sat/vB', description: 'Within ~30 minutes' },
+    { priority: 'Low', rate: '60-70 sat/vB', description: 'Within a few hours' },
+    { priority: 'No Priority', rate: '< 20 sat/vB', description: 'May take a day or more' },
+]
+
+export const economicMetrics: MetricCard[] = [
+    {
+        title: 'UTXO Count',
+        value: '68.3M',
+        status: 'Normal',
+        change: '+1.2% in 24h',
+        changeType: 'increase',
+        icon: Blocks,
+      },
+      {
+        title: 'Avg. Fee Rate (1h)',
+        value: '105 sat/vB',
+        status: 'Warning',
+        change: '+15% in last hour',
+        changeType: 'increase',
+        icon: Zap,
+      },
+      {
+        title: 'UTXO Set Value',
+        value: '54.1M BTC',
+        status: 'Normal',
+        change: '+0.1% vs 24h',
+        changeType: 'stable',
+        icon: Gauge,
+      },
+      {
+        title: 'Transaction Cost (Avg)',
+        value: '$12.50',
+        status: 'Warning',
+        change: '+22% vs 24h',
+        changeType: 'increase',
+        icon: AlertTriangle,
+      },
+]
