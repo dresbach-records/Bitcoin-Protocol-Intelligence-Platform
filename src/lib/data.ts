@@ -105,3 +105,51 @@ export const mempoolData = [
     { hour: '8 PM', vBytes: 7.0 },
     { hour: '10 PM', vBytes: 6.8 },
 ];
+
+// Data for Network Status page
+export type PropagationData = {
+  block: string;
+  p50: number; // 50th percentile propagation time in ms
+  p95: number; // 95th percentile propagation time in ms
+};
+
+export const propagationData: PropagationData[] = [
+  { block: '845210', p50: 150, p95: 450 },
+  { block: '845211', p50: 130, p95: 420 },
+  { block: '845212', p50: 165, p95: 480 },
+  { block: '845213', p50: 140, p95: 430 },
+  { block: '845214', p50: 125, p95: 400 },
+  { block: '845215', p50: 180, p95: 510 },
+  { block: '845216', p50: 155, p95: 460 },
+  { block: '845217', p50: 145, p95: 440 },
+];
+
+export type NodeInfo = {
+  id: string;
+  client: string;
+  version: string;
+  location: string;
+  ip: string;
+  latency: number;
+};
+
+export const nodesData: NodeInfo[] = [
+    { id: 'node-1', client: 'Bitcoin Core', version: '26.1', location: 'Frankfurt, DE', ip: '172.16.0.1', latency: 25 },
+    { id: 'node-2', client: 'Bitcoin Core', version: '26.1', location: 'Ashburn, US', ip: '172.16.0.2', latency: 80 },
+    { id: 'node-3', client: 'btcd', version: '0.24.0', location: 'Singapore, SG', ip: '172.16.0.3', latency: 150 },
+    { id: 'node-4', client: 'Bitcoin Core', version: '25.0', location: 'Tokyo, JP', ip: '172.16.0.4', latency: 120 },
+    { id: 'node-5', client: 'Bitcoin Knots', version: '26.1.knots20240427', location: 'London, UK', ip: '172.16.0.5', latency: 35},
+];
+
+export type ForkEvent = {
+    id: string;
+    depth: number;
+    detected: string;
+    winningHash: string;
+    losingHash: string;
+};
+
+export const forkEvents: ForkEvent[] = [
+    { id: 'fork-1', depth: 1, detected: '3 hours ago', winningHash: '00...a4f2', losingHash: '00...b8e1' },
+    { id: 'fork-2', depth: 2, detected: '2 days ago', winningHash: '00...c1d9', losingHash: '00...e5a3' },
+];
