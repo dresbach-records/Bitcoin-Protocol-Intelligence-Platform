@@ -232,3 +232,4 @@ Bitcoin Protocol Intelligence Platform is an independent engineering project.
 It is not affiliated with Bitcoin Core, Bitcoin developers, or any foundation.
 
 All protocol analysis is observational and does not alter network behavior.
+# Bitcoin-Protocol-Intelligence-Platform
