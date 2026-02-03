@@ -1,9 +1,12 @@
+import { AuthGuard } from "@/components/auth/auth-guard";
 import { RulesTable } from "@/components/rules/rules-table";
 
 export default function RulesPage() {
     return (
-        <div>
-            <RulesTable />
-        </div>
+        <AuthGuard>
+            <div>
+                <RulesTable />
+            </div>
+        </AuthGuard>
     );
 }

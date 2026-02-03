@@ -13,10 +13,12 @@
  * - /addresses: Public information about Bitcoin addresses.
  * - /alerts: Private, system-generated alerts for administrative review.
  * - /roles_admin: A locked-down collection used for Database-Based Access Control (DBAC), where the existence of a document signifies a user has admin privileges.
+ * - /users: Stores user profile information.
  *
  * Key Security Decisions:
  * - Public Data Integrity: To prevent tampering, all write access (`create`, `update`, `delete`) to the public blockchain data collections is explicitly denied. This ensures data integrity by mandating server-side data ingestion.
  * - Role-Based Access Control (RBAC): Access to the sensitive `/alerts` collection is managed by a global admin role. A user is considered an admin if a corresponding document exists for their UID in the `/roles_admin` collection.
+ * - User Data Privacy: Users can only read and write their own data in the `/users` collection.
  * - Admin Role Secrecy: The `/roles_admin` collection is not readable or listable by any client, preventing users from discovering who the administrators are. Roles can only be assigned by a trusted backend process.
  * - Default Secure: By default, collections are locked down. Public read access is granted explicitly where intended for network observability.
  */
@@ -40,6 +42,22 @@ service cloud.firestore {
      */
     function isAdmin() {
       return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+    
+    /**
+     * @description
+     *   Stores user profile information. Each user can manage their own profile.
+     * @path
+     *   /users/{userId}
+     * @allow
+     *   A signed-in user can read and write to their own document. (get, list, create, update, delete)
+     * @deny
+     *   Any user attempting to access another user's profile.
+     * @principle
+     *   User data privacy.
+     */
+    match /users/{userId} {
+      allow read, write: if isSignedIn() && request.auth.uid == userId;
     }
 
     /**
