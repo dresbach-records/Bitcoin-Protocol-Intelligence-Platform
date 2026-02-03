@@ -1,15 +1,12 @@
 'use client';
 
-import {
-  Sidebar,
-  SidebarInset,
-  SidebarProvider,
-} from '@/components/ui/sidebar';
-import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import { AppHeader } from '@/components/dashboard/app-header';
+import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
+import { AppFooter } from '@/components/dashboard/app-footer';
 
 export default function DashboardLayout({
   children,
@@ -27,24 +24,36 @@ export default function DashboardLayout({
 
   if (loading || !user) {
     return (
-      <div className="flex h-screen w-full items-center justify-center p-4">
-        <div className="flex w-full max-w-5xl flex-col items-center gap-4">
-          <p className="text-muted-foreground">Authenticating & Loading Dashboard...</p>
-          <div className="flex w-full gap-4">
-            <Skeleton className="hidden h-[95vh] w-64 md:block" />
-            <Skeleton className="h-[95vh] w-full" />
+      <div className="flex h-screen flex-col bg-background">
+        <Skeleton className="h-14 w-full border-b" />
+        <div className="flex flex-1 overflow-hidden">
+          <Skeleton className="h-full w-64 border-r" />
+          <div className="flex-1 p-4 pt-6 md:p-8">
+            <Skeleton className="mb-8 h-8 w-64" />
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                <Skeleton className="h-24 rounded-lg" />
+                <Skeleton className="h-24 rounded-lg" />
+                <Skeleton className="h-24 rounded-lg" />
+                <Skeleton className="h-24 rounded-lg" />
+            </div>
+            <Skeleton className="mt-4 h-96 rounded-lg" />
           </div>
         </div>
+        <Skeleton className="h-10 w-full border-t" />
       </div>
     );
   }
 
   return (
-    <SidebarProvider>
-      <Sidebar>
+    <div className="flex h-screen flex-col">
+      <AppHeader />
+      <div className="flex flex-1 overflow-hidden">
         <DashboardSidebar />
-      </Sidebar>
-      <SidebarInset>{children}</SidebarInset>
-    </SidebarProvider>
+        <main className="flex-1 overflow-y-auto">
+          {children}
+        </main>
+      </div>
+      <AppFooter />
+    </div>
   );
 }
