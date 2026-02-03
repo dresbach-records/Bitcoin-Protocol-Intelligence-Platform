@@ -11,7 +11,7 @@ export default function DashboardLayout({
 }) {
 
   return (
-    <div className="flex h-screen flex-col">
+    <div className="flex h-screen flex-col bg-background">
       <AppHeader />
       <div className="flex flex-1 overflow-hidden">
         <DashboardSidebar />
