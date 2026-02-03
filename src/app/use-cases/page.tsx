@@ -1,6 +1,8 @@
 import { PageHeader } from '@/components/site/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { HardHat, Landmark, Shield, Workflow } from 'lucide-react';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 const useCases = [
     {
@@ -27,6 +29,9 @@ const useCases = [
 
 export default function UseCasesPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="Actionable Protocol Intelligence"
@@ -47,5 +52,8 @@ export default function UseCasesPage() {
         ))}
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

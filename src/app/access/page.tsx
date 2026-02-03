@@ -4,9 +4,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 export default function AccessPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="Request Access"
@@ -47,5 +52,8 @@ export default function AccessPage() {
         </Card>
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

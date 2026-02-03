@@ -1,4 +1,6 @@
 import { PageHeader } from '@/components/site/page-header';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 const TechPoint = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div className="border-t border-border py-6">
@@ -11,6 +13,9 @@ const TechPoint = ({ title, children }: { title: string; children: React.ReactNo
 
 export default function TechOverviewPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="Engineering for Correctness"
@@ -40,5 +45,8 @@ export default function TechOverviewPage() {
             </TechPoint>
         </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

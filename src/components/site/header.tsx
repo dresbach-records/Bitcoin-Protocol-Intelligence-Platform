@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import * as React from 'react';
+import { useAuth } from '@/hooks/use-auth';
 
 const navItems = [
   { name: 'Platform', href: '/platform' },
@@ -20,6 +21,7 @@ const navItems = [
 
 export function Header() {
   const pathname = usePathname();
+  const { user, loading } = useAuth();
   const [isSheetOpen, setIsSheetOpen] = React.useState(false);
 
   return (
@@ -96,20 +98,23 @@ export function Header() {
           </SheetContent>
         </Sheet>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
-          <div className="w-full flex-1 md:w-auto md:flex-none">
-            <nav className="hidden items-center md:flex">
-              <Button asChild variant="ghost">
-                <Link href="/dashboard">
-                  <LayoutDashboard className="mr-2" />
-                  Dashboard
-                </Link>
-              </Button>
-            </nav>
-          </div>
-          <nav className="flex items-center">
-            <Button asChild>
-              <Link href="/access">Request Access</Link>
-            </Button>
+          <div className="w-full flex-1 md:w-auto md:flex-none" />
+          <nav className="flex items-center gap-2">
+            {!loading &&
+              (user ? (
+                <Button asChild>
+                  <Link href="/dashboard">Dashboard</Link>
+                </Button>
+              ) : (
+                <>
+                  <Button asChild variant="ghost">
+                    <Link href="/login">Log In</Link>
+                  </Button>
+                  <Button asChild>
+                    <Link href="/signup">Sign Up</Link>
+                  </Button>
+                </>
+              ))}
           </nav>
         </div>
       </div>

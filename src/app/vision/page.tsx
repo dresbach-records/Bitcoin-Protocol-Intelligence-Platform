@@ -1,9 +1,14 @@
 import { PageHeader } from '@/components/site/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Ban, Check } from 'lucide-react';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 export default function VisionPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="The Reference Intelligence Layer"
@@ -56,5 +61,8 @@ export default function VisionPage() {
        </div>
 
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

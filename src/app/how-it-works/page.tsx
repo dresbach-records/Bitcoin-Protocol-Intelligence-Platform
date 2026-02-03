@@ -1,5 +1,7 @@
 import { PageHeader } from '@/components/site/page-header';
 import { ArrowDown } from 'lucide-react';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 const Step = ({ number, title, description }: { number: string, title: string, description: string }) => (
   <div className="flex">
@@ -19,6 +21,9 @@ const Step = ({ number, title, description }: { number: string, title: string, d
 
 export default function HowItWorksPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="From Data to Intelligence"
@@ -51,5 +56,8 @@ export default function HowItWorksPage() {
         </div>
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

@@ -1,8 +1,13 @@
 import { PageHeader } from '@/components/site/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 export default function OpenCorePage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="Transparency and Sustainability"
@@ -47,5 +52,8 @@ export default function OpenCorePage() {
         </div>
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }

@@ -1,9 +1,14 @@
 import { PageHeader } from '@/components/site/page-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Check } from 'lucide-react';
+import { Header } from '@/components/site/header';
+import { Footer } from '@/components/site/footer';
 
 export default function PlatformPage() {
   return (
+    <>
+    <Header />
+    <main className="flex-1">
     <div className="container py-12 md:py-20">
       <PageHeader
         title="A Unified Intelligence System"
@@ -93,5 +98,8 @@ export default function PlatformPage() {
         </div>
       </div>
     </div>
+    </main>
+    <Footer />
+    </>
   );
 }
