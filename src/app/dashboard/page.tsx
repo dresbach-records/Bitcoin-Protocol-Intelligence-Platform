@@ -1,11 +1,34 @@
+
+'use client';
+
 import { PageHeader } from '@/components/dashboard/page-header';
 import { StatCard } from '@/components/dashboard/stat-card';
 import { metrics } from '@/lib/data';
 import { EventsTable } from '@/components/dashboard/events-table';
 import { MempoolChart } from '@/components/dashboard/mempool-chart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useEffect, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
+
+const ChartFallback = () => (
+  <Card>
+    <CardHeader>
+      <Skeleton className="h-6 w-3/4" />
+      <Skeleton className="h-4 w-full mt-2" />
+    </CardHeader>
+    <CardContent>
+      <Skeleton className="h-[250px] w-full" />
+      <Skeleton className="h-4 w-3/4 mx-auto mt-4" />
+    </CardContent>
+  </Card>
+);
 
 export default function DashboardPage() {
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <PageHeader
@@ -29,7 +52,7 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
         <div className="col-span-1 lg:col-span-3">
-          <MempoolChart />
+          {isClient ? <MempoolChart /> : <ChartFallback />}
         </div>
       </div>
     </div>

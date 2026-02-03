@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PageHeader } from '@/components/dashboard/page-header';
@@ -29,6 +30,8 @@ import {
 } from '@/lib/data';
 import { Badge } from '@/components/ui/badge';
 import { StatCard } from '@/components/dashboard/stat-card';
+import { useEffect, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 const utxoChartConfig = {
@@ -174,7 +177,24 @@ function CurrentFeeTiers() {
     )
 }
 
+const ChartFallback = () => (
+    <Card>
+        <CardHeader>
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-full mt-2" />
+        </CardHeader>
+        <CardContent>
+            <Skeleton className="h-[300px] w-full" />
+        </CardContent>
+    </Card>
+);
+
 export default function EconomicIntelligencePage() {
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <div className="flex-1 space-y-6 p-4 pt-6 md:p-8">
       <PageHeader
@@ -188,13 +208,13 @@ export default function EconomicIntelligencePage() {
       </div>
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
         <div className="lg:col-span-3 space-y-6">
-            <FeeEstimateChart />
+            {isClient ? <FeeEstimateChart /> : <ChartFallback />}
         </div>
         <div className="lg:col-span-2 space-y-6">
             <CurrentFeeTiers />
         </div>
       </div>
-      <UtxoDistributionChart />
+      {isClient ? <UtxoDistributionChart /> : <ChartFallback />}
     </div>
   );
 }

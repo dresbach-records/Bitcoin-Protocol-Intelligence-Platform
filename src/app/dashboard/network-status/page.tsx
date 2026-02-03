@@ -1,3 +1,4 @@
+
 'use client';
 
 import { PageHeader } from '@/components/dashboard/page-header';
@@ -22,8 +23,6 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart';
 import {
-  BarChart,
-  Bar,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -33,6 +32,8 @@ import {
 } from 'recharts';
 import { propagationData, nodesData, forkEvents } from '@/lib/data';
 import { Globe, Server } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const propagationChartConfig = {
   p50: {
@@ -191,8 +192,24 @@ function ConnectivityMap() {
     )
 }
 
+const ChartFallback = () => (
+    <Card>
+        <CardHeader>
+            <Skeleton className="h-6 w-3/4" />
+            <Skeleton className="h-4 w-full mt-2" />
+        </CardHeader>
+        <CardContent>
+            <Skeleton className="h-[250px] w-full" />
+        </CardContent>
+    </Card>
+);
 
 export default function NetworkStatusPage() {
+  const [isClient, setIsClient] = useState(false);
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   return (
     <div className="flex-1 space-y-4 p-4 pt-6 md:p-8">
       <PageHeader
@@ -201,7 +218,7 @@ export default function NetworkStatusPage() {
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-6">
-            <BlockPropagationChart />
+            {isClient ? <BlockPropagationChart /> : <ChartFallback />}
             <NodeList />
         </div>
         <div className="lg:col-span-1 space-y-6">
