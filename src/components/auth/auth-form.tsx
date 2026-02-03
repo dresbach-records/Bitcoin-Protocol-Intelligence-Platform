@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { signIn, signUp } from '@/firebase/auth';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -32,15 +31,29 @@ export function AuthForm({ type }: AuthFormProps) {
     e.preventDefault();
     setLoading(true);
     setError(null);
+    
+    // This now simulates a call to a backend API
+    // In a real app, you would handle tokens/sessions from the response
     try {
-      if (type === 'login') {
-        await signIn(email, password);
+      const endpoint = type === 'login' ? '/api/auth/login' : '/api/auth/signup';
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+      });
+
+      if (response.ok) {
+        router.push('/dashboard');
       } else {
-        await signUp(email, password);
+        const data = await response.json();
+        setError(data.message || 'An error occurred.');
       }
-      router.push('/dashboard');
     } catch (err: any) {
-      setError(err.message);
+      // This will happen because the API route doesn't exist.
+      // It serves to demonstrate the intended architecture.
+      setError('Failed to connect to the authentication service. Please try again later.');
     } finally {
       setLoading(false);
     }

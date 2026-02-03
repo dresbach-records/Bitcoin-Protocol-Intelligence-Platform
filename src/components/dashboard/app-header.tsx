@@ -11,16 +11,14 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Badge } from '@/components/ui/badge';
-import { useAuth } from '@/hooks/use-auth';
-import { signOut } from '@/firebase/auth';
 import { useRouter } from 'next/navigation';
 
 export function AppHeader() {
-    const { user } = useAuth();
     const router = useRouter();
 
     const handleSignOut = async () => {
-        await signOut();
+        // In a real app, this would call the backend's logout endpoint
+        // await fetch('/api/auth/logout', { method: 'POST' });
         router.push('/login');
     };
 
@@ -41,7 +39,8 @@ export function AppHeader() {
                     <DropdownMenuTrigger asChild>
                         <Button variant="outline" size="sm" className="flex items-center gap-2">
                            <UserIcon className="h-4 w-4" />
-                            <span className="hidden sm:inline">{user?.email}</span>
+                            {/* This would be populated from a user context/session */}
+                            <span className="hidden sm:inline">user@example.com</span>
                             <ChevronDown className="h-4 w-4" />
                         </Button>
                     </DropdownMenuTrigger>
