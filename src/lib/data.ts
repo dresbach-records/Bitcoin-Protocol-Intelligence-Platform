@@ -1,4 +1,4 @@
-import { Gauge, Zap, AlertTriangle, Blocks } from 'lucide-react';
+import { Gauge, Zap, AlertTriangle, Blocks, Clock, BarChart, AlertCircle } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type MetricCard = {
@@ -282,4 +282,49 @@ export const consensusRulesData: ConsensusRuleCategory[] = [
             { id: 'cm-3', name: 'Difficulty Adjustment', summary: 'The network difficulty is recalculated every 2016 blocks based on the time taken for the previous 2016 blocks.'},
         ]
     }
+];
+
+// Data for Anomaly Detection Page
+export type Anomaly = {
+  id: string;
+  title: string;
+  description: string;
+  timestamp: string;
+  severity: 'High' | 'Medium' | 'Low';
+  icon: LucideIcon;
+};
+
+export const anomalies: Anomaly[] = [
+  {
+    id: 'anomaly-1',
+    title: 'Anomalous Transaction Volume Spike',
+    description: 'Transaction volume increased by 350% in a 10-minute window, deviating significantly from the 7-day moving average. Potentially indicates a stress test or coordinated action.',
+    timestamp: '2024-07-27 14:35 UTC',
+    severity: 'High',
+    icon: BarChart,
+  },
+  {
+    id: 'anomaly-2',
+    title: 'Unusual Block Interval Variance',
+    description: 'A sequence of 5 blocks was mined with an average interval of less than 2 minutes, followed by a 25-minute gap. This could suggest miner connectivity issues or hashrate fluctuations.',
+    timestamp: '2024-07-27 11:12 UTC',
+    severity: 'Medium',
+    icon: Clock,
+  },
+  {
+    id: 'anomaly-3',
+    title: 'High-Fee Replace-by-Fee (RBF) Storm',
+    description: 'Detected over 500 RBF replacements in a single block with an average fee bump of over 200%. This pattern is unusual and could be an attempt to front-run specific transactions.',
+    timestamp: '2024-07-26 23:01 UTC',
+    severity: 'Medium',
+    icon: AlertCircle,
+  },
+  {
+    id: 'anomaly-4',
+    title: 'Non-Standard SegWit Version Signal',
+    description: 'A small number of nodes (0.1%) are signaling for a non-existent SegWit version (v2). This is likely misconfiguration but is being monitored for coordinated behavior.',
+    timestamp: '2024-07-26 18:45 UTC',
+    severity: 'Low',
+    icon: AlertCircle,
+  },
 ];
