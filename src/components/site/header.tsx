@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Bitcoin, Menu } from 'lucide-react';
+import { Bitcoin, Menu, LayoutDashboard } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
@@ -37,7 +37,9 @@ export function Header() {
                 href={item.href}
                 className={cn(
                   'transition-colors hover:text-foreground/80',
-                  pathname === item.href ? 'text-foreground' : 'text-foreground/60'
+                  pathname === item.href
+                    ? 'text-foreground'
+                    : 'text-foreground/60'
                 )}
               >
                 {item.name}
@@ -58,7 +60,11 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="pr-0 bg-background">
-            <Link href="/" className="flex items-center" onClick={() => setIsSheetOpen(false)}>
+            <Link
+              href="/"
+              className="flex items-center"
+              onClick={() => setIsSheetOpen(false)}
+            >
               <Bitcoin className="mr-2 h-6 w-6 text-primary" />
               <span className="font-bold">BPIP</span>
             </Link>
@@ -77,12 +83,28 @@ export function Header() {
                   {item.name}
                 </Link>
               ))}
+              <div className="my-4 h-px w-full bg-border" />
+              <Link
+                href="/dashboard"
+                onClick={() => setIsSheetOpen(false)}
+                className="flex items-center text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <LayoutDashboard className="mr-2" />
+                Dashboard
+              </Link>
             </div>
           </SheetContent>
         </Sheet>
         <div className="flex flex-1 items-center justify-between space-x-2 md:justify-end">
           <div className="w-full flex-1 md:w-auto md:flex-none">
-            {/* Can add search here later if needed */}
+            <nav className="hidden items-center md:flex">
+              <Button asChild variant="ghost">
+                <Link href="/dashboard">
+                  <LayoutDashboard className="mr-2" />
+                  Dashboard
+                </Link>
+              </Button>
+            </nav>
           </div>
           <nav className="flex items-center">
             <Button asChild>
