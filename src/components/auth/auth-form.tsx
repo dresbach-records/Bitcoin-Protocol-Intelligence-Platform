@@ -23,40 +23,23 @@ interface AuthFormProps {
 export function AuthForm({ type }: AuthFormProps) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError(null);
-    
-    // This now simulates a call to a backend API
-    // In a real app, you would handle tokens/sessions from the response
-    try {
-      const endpoint = type === 'login' ? '/api/auth/login' : '/api/auth/signup';
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ email, password }),
-      });
 
-      if (response.ok) {
+    // Development-only: Bypass real authentication and redirect on submit.
+    // In a real app, you would call your backend API here.
+    setTimeout(() => {
+      if (email && password) {
         router.push('/dashboard');
       } else {
-        const data = await response.json();
-        setError(data.message || 'An error occurred.');
+        // Simple validation: stay on page if fields are empty
+        setLoading(false);
       }
-    } catch (err: any) {
-      // This will happen because the API route doesn't exist.
-      // It serves to demonstrate the intended architecture.
-      setError('Failed to connect to the authentication service. Please try again later.');
-    } finally {
-      setLoading(false);
-    }
+    }, 500);
   };
 
   const title = type === 'login' ? 'Log in to BPIP' : 'Create an Account';
@@ -103,7 +86,6 @@ export function AuthForm({ type }: AuthFormProps) {
               onChange={(e) => setPassword(e.target.value)}
             />
           </div>
-          {error && <p className="text-sm text-destructive">{error}</p>}
           <Button type="submit" className="w-full" disabled={loading}>
             {loading ? 'Processing...' : buttonText}
           </Button>
