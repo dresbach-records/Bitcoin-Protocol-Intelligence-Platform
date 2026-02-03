@@ -23,21 +23,27 @@ import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { consensusRulesData } from '@/lib/data';
 import { Search, CheckCircle, XCircle, Loader } from 'lucide-react';
+import {
+  validateBtcData,
+  BtcValidationOutput,
+} from '@/ai/flows/validate-btc-flow';
 
-type ValidationResult = {
-    status: 'valid' | 'invalid' | 'pending' | 'idle';
+type ValidationResult = (BtcValidationOutput & { status: 'valid' | 'invalid' }) | {
+    status: 'pending' | 'idle';
     summary: string;
     checks: {
         rule: string;
         passed: boolean;
         details: string;
     }[];
-}
+};
+
 
 const initialResult: ValidationResult = { status: 'idle', summary: '', checks: [] };
 
 export default function RulesValidationPage() {
   const [searchTerm, setSearchTerm] = useState('');
+  const [activeTab, setActiveTab] = useState('id');
   const [validationInput, setValidationInput] = useState('');
   const [rawValidationInput, setRawValidationInput] = useState('');
   const [result, setResult] = useState<ValidationResult>(initialResult);
@@ -53,37 +59,38 @@ export default function RulesValidationPage() {
     }))
     .filter(category => category.rules.length > 0);
 
-  const handleValidate = () => {
+  const handleValidate = async () => {
     setIsValidating(true);
     setResult({ status: 'pending', summary: '', checks: [] });
 
-    // Mock validation logic
-    setTimeout(() => {
-        const isMockValid = Math.random() > 0.3; // 70% chance of being valid
-        if (isMockValid) {
-            setResult({
-                status: 'valid',
-                summary: 'Transaction/Block is fully compliant with all consensus rules.',
-                checks: [
-                    { rule: 'Max Block Weight', passed: true, details: 'Weight: 3,991,484 WU' },
-                    { rule: 'Input and Output Non-empty', passed: true, details: '214 inputs, 301 outputs' },
-                    { rule: 'Sum of Inputs vs. Outputs', passed: true, details: 'Fee: 0.0012 BTC' },
-                    { rule: 'Proof-of-Work Target', passed: true, details: 'Hash meets difficulty' },
-                ]
-            });
-        } else {
-            setResult({
-                status: 'invalid',
-                summary: 'One or more consensus rules failed.',
-                checks: [
-                    { rule: 'Max Block Weight', passed: true, details: 'Weight: 2,543,120 WU' },
-                    { rule: 'Input and Output Non-empty', passed: false, details: 'Transaction has no outputs.' },
-                    { rule: 'Sum of Inputs vs. Outputs', passed: true, details: 'Fee: 0.0005 BTC' },
-                ]
-            })
-        }
+    const inputToUse = activeTab === 'id' ? validationInput : rawValidationInput;
+
+    if (!inputToUse) {
+        setResult({
+            status: 'idle',
+            summary: 'Please provide a transaction/block ID or raw hex data to validate.',
+            checks: [],
+        });
         setIsValidating(false);
-    }, 1500);
+        return;
+    }
+
+    try {
+        const validationResult = await validateBtcData({
+            validationId: activeTab === 'id' ? inputToUse : undefined,
+            rawData: activeTab === 'raw' ? inputToUse : undefined,
+        });
+        setResult(validationResult);
+    } catch (error) {
+        console.error("Validation failed:", error);
+        setResult({
+            status: 'invalid',
+            summary: 'An error occurred during validation. Please try again.',
+            checks: [],
+        });
+    } finally {
+        setIsValidating(false);
+    }
   }
 
   const renderResult = () => {
@@ -132,7 +139,7 @@ export default function RulesValidationPage() {
   return (
     <div className="flex-1 space-y-6 p-4 pt-6 md:p-8">
       <PageHeader
-        title="Protocol Rules & Validation"
+        title="Protocol Rules &amp; Validation"
         subtitle="Browse consensus rules and validate block/transaction compliance."
       />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-5">
@@ -183,7 +190,7 @@ export default function RulesValidationPage() {
                     <CardDescription>Validate a block or transaction against the full set of consensus rules.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Tabs defaultValue="id">
+                    <Tabs defaultValue="id" onValueChange={setActiveTab}>
                         <TabsList className="grid w-full grid-cols-2">
                             <TabsTrigger value="id">Validate by ID</TabsTrigger>
                             <TabsTrigger value="raw">Validate Raw Data</TabsTrigger>
