@@ -235,3 +235,51 @@ export const economicMetrics: MetricCard[] = [
         icon: AlertTriangle,
       },
 ]
+
+// Data for Rules & Validation Page
+
+export type ConsensusRule = {
+    id: string;
+    name: string;
+    summary: string;
+    bip?: number;
+};
+
+export type ConsensusRuleCategory = {
+    category: string;
+    description: string;
+    rules: ConsensusRule[];
+}
+
+export const consensusRulesData: ConsensusRuleCategory[] = [
+    {
+        category: 'Block Structure',
+        description: 'Rules governing the overall structure and limits of a block.',
+        rules: [
+            { id: 'cs-1', name: 'Max Block Weight', summary: 'A block\'s total weight must not exceed 4,000,000 weight units (WU).', bip: 141 },
+            { id: 'cs-2', name: 'Coinbase Transaction Requirement', summary: 'The first transaction in a block must be a coinbase transaction.', bip: 34 },
+            { id: 'cs-3', name: 'Block Header Timestamp', summary: 'The block timestamp must be greater than the median timestamp of the previous 11 blocks.', bip: 113 },
+            { id: 'cs-4', name: 'Valid Merkle Root', summary: 'The block header\'s Merkle root must correctly match the hash of all transactions in the block.'},
+        ]
+    },
+    {
+        category: 'Transaction Validity',
+        description: 'Rules applied to each individual transaction within a block.',
+        rules: [
+            { id: 'tv-1', name: 'Input and Output Non-empty', summary: 'Transactions must have at least one input and one output.'},
+            { id: 'tv-2', name: 'Output Value Range', summary: 'The value of each transaction output must be non-negative and not exceed 21 million BTC.'},
+            { id: 'tv-3', name: 'Sum of Inputs vs. Outputs', summary: 'The total value of transaction inputs must be greater than or equal to the total value of outputs.'},
+            { id: 'tv-4', name: 'ScriptSig and ScriptPubKey Size', summary: 'scriptSig must be between 1 and 10,000 bytes. scriptPubKey must be between 1 and 10,000 bytes.', bip: 62 },
+            { id: 'tv-5', name: 'Signature Operations (SigOps) Limit', summary: 'Total signature operations per block must not exceed 80,000.', bip: 141 },
+        ]
+    },
+    {
+        category: 'Consensus & Mining',
+        description: 'Rules related to proof-of-work and chain selection.',
+        rules: [
+            { id: 'cm-1', name: 'Proof-of-Work Target', summary: 'The hash of the block header must be lower than or equal to the current difficulty target.'},
+            { id: 'cm-2', name: 'Coinbase Maturity', summary: 'Coinbase transaction outputs cannot be spent for 100 blocks.', bip: 34},
+            { id: 'cm-3', name: 'Difficulty Adjustment', summary: 'The network difficulty is recalculated every 2016 blocks based on the time taken for the previous 2016 blocks.'},
+        ]
+    }
+];
