@@ -10,6 +10,17 @@ import { cn } from '@/lib/utils';
 export function StatsGrid() {
   const stats = getStats();
 
+  const getStatusColor = (status: 'normal' | 'warning' | 'degraded') => {
+    switch (status) {
+      case 'normal':
+        return 'text-green-500';
+      case 'warning':
+        return 'text-yellow-500';
+      case 'degraded':
+        return 'text-red-500';
+    }
+  };
+
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map((stat) => {
@@ -24,16 +35,9 @@ export function StatsGrid() {
               <Icon className="size-5 text-muted-foreground" />
             </CardHeader>
             <CardContent>
-              <div className="text-2xl font-bold">{stat.value}</div>
-              <p
-                className={cn(
-                  'text-xs',
-                  stat.changeType === 'increase'
-                    ? 'text-green-500'
-                    : 'text-red-500'
-                )}
-              >
-                {stat.change}
+              <div className={cn("text-2xl font-bold", getStatusColor(stat.status))}>{stat.value}</div>
+              <p className="text-xs text-muted-foreground">
+                {stat.description}
               </p>
             </CardContent>
           </Card>

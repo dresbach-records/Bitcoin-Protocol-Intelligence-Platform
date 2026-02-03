@@ -1,5 +1,5 @@
 import { StatsGrid } from '@/components/dashboard/stats-grid';
-import { TransactionHistory } from '@/components/dashboard/transaction-history';
+import { ProtocolEvents } from '@/components/dashboard/transaction-history';
 import { MempoolChart } from '@/components/dashboard/mempool-chart';
 import { AuthGuard } from '@/components/auth/auth-guard';
 
@@ -13,7 +13,7 @@ export default function DashboardPage() {
             <MempoolChart />
           </div>
           <div className="lg:col-span-1">
-            <TransactionHistory />
+            <ProtocolEvents />
           </div>
         </div>
       </div>

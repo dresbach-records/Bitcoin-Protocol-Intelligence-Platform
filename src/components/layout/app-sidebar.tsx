@@ -28,12 +28,12 @@ const navItems: NavItem[] = [
     icon: <LayoutDashboard />,
   },
   {
-    title: 'Economics',
+    title: 'Economic Intelligence',
     href: '/economics',
     icon: <BarChart3 />,
   },
   {
-    title: 'Rules',
+    title: 'Protocol Rules',
     href: '/rules',
     icon: <ShieldCheck />,
   },

@@ -17,7 +17,7 @@ export function Header() {
   const title = useMemo(() => {
     if (pathname === '/dashboard') return 'Protocol Observability';
     if (pathname === '/economics') return 'Economic Intelligence';
-    if (pathname === '/rules') return 'Protocol Rules Validation';
+    if (pathname === '/rules') return 'Protocol Rules & Validation';
     if (pathname === '/anomaly-detection') return 'Anomaly Detection';
     if (pathname.startsWith('/login')) return 'Login';
     if (pathname.startsWith('/signup')) return 'Sign Up';

@@ -1,78 +1,83 @@
-import type { StatCard, Transaction, UtxoData, FeeData, Rule } from '@/lib/types';
+import type { StatCard, ProtocolEvent, UtxoData, FeeData, Rule } from '@/lib/types';
 import {
   Activity,
-  CreditCard,
-  DollarSign,
-  Users,
-  Clock,
+  ShieldAlert,
+  AlertCircle,
+  Info,
+  Layers,
   Zap,
   Gauge,
-  Network,
 } from 'lucide-react';
 
 export const getStats = (): StatCard[] => [
   {
-    title: 'Hash Rate',
-    value: '589.12 EH/s',
-    change: '+2.1% from last hour',
-    changeType: 'increase',
+    title: 'Hash Rate Stability',
+    value: 'Normal',
+    description: '589.12 EH/s | +2.1%',
+    status: 'normal',
     icon: Gauge,
   },
   {
-    title: 'Difficulty',
-    value: '83.13 T',
-    change: '+0.5% from last epoch',
-    changeType: 'increase',
+    title: 'Consensus Difficulty',
+    value: 'Trending Up',
+    description: '83.13 T | +0.5% vs epoch',
+    status: 'normal',
     icon: Zap,
   },
   {
-    title: 'Transaction Volume',
-    value: '4,128 BTC',
-    change: '-5.3% from last 24h',
-    changeType: 'decrease',
+    title: 'Transaction Throughput',
+    value: 'Healthy',
+    description: '6.9 TPS | 95% capacity',
+    status: 'normal',
     icon: Activity,
   },
   {
-    title: 'Mempool Size',
-    value: '120.4 MB',
-    change: '+12.8% from last hour',
-    changeType: 'increase',
-    icon: Clock,
+    title: 'Mempool Pressure',
+    value: 'Elevated',
+    description: '120.4 MB | 15 sat/vB floor',
+    status: 'warning',
+    icon: Layers,
   },
 ];
 
-export const getTransactions = (): Transaction[] => [
-  {
-    hash: 'f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16',
-    timestamp: '2024-05-20T14:48:00.000Z',
-    amount: 0.532,
-    status: 'Completed',
-  },
-  {
-    hash: 'a1075db55d416d3ca199f55b6084e2115b9345e16c5cf302fc80e9d5fbf5d48d',
-    timestamp: '2024-05-20T14:45:10.000Z',
-    amount: 1.2,
-    status: 'Completed',
-  },
-  {
-    hash: '88d697e7f1d3e8a7e3a8f1a5cf4a1a8d8e3a2c5d1e8d7f6e5a4b3c2d1f0e9b8a',
-    timestamp: '2024-05-20T14:50:25.000Z',
-    amount: 0.105,
-    status: 'Pending',
-  },
-  {
-    hash: 'd1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2',
-    timestamp: '2024-05-20T14:40:05.000Z',
-    amount: 2.75,
-    status: 'Completed',
-  },
-  {
-    hash: '3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a',
-    timestamp: '2024-05-20T14:35:50.000Z',
-    amount: 0.048,
-    status: 'Failed',
-  },
+export const getProtocolEvents = (): ProtocolEvent[] => [
+    {
+        id: 'evt-001',
+        timestamp: '2024-05-20T15:01:00.000Z',
+        title: 'Large Inflow to Exchange',
+        description: '1,200 BTC transferred to a known exchange address.',
+        severity: 'medium',
+    },
+    {
+        id: 'evt-002',
+        timestamp: '2024-05-20T14:58:00.000Z',
+        title: 'Non-Standard Script Detected',
+        description: 'Transaction f4184f... used a non-standard P2SH script.',
+        severity: 'low',
+    },
+    {
+        id: 'evt-003',
+        timestamp: '2024-05-20T14:55:00.000Z',
+        title: 'Fee Spike Anomaly',
+        description: 'Average transaction fees increased by 50% in 10 minutes.',
+        severity: 'high',
+    },
+    {
+        id: 'evt-004',
+        timestamp: '2024-05-20T14:52:00.000Z',
+        title: 'Old Coins Moved',
+        description: 'Address dormant for 5+ years moved 50 BTC.',
+        severity: 'medium',
+    },
+    {
+        id: 'evt-005',
+        timestamp: '2024-05-20T14:49:00.000Z',
+        title: 'Potential Block Re-org',
+        description: 'Chain fork of depth 2 detected and resolved.',
+        severity: 'critical',
+    },
 ];
+
 
 export const getMempoolChartData = () => {
     const data = [];

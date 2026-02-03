@@ -7,6 +7,7 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter,
 } from '@/components/ui/card';
 import {
   ChartContainer,
@@ -81,6 +82,11 @@ export function MempoolChart() {
           </AreaChart>
         </ChartContainer>
       </CardContent>
+      <CardFooter>
+        <p className="text-xs text-muted-foreground">
+          The current elevated mempool size suggests high network demand, which may lead to longer confirmation times and higher transaction fees.
+        </p>
+      </CardFooter>
     </Card>
   );
 }

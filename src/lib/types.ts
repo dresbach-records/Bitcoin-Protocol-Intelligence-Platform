@@ -7,16 +7,17 @@ export type NavItem = {
 export type StatCard = {
   title: string;
   value: string;
-  change: string;
-  changeType: 'increase' | 'decrease';
+  description: string;
+  status: 'normal' | 'warning' | 'degraded';
   icon: React.ElementType;
 };
 
-export type Transaction = {
-  hash: string;
+export type ProtocolEvent = {
+  id: string;
   timestamp: string;
-  amount: number;
-  status: 'Completed' | 'Pending' | 'Failed';
+  title: string;
+  description: string;
+  severity: 'low' | 'medium' | 'high' | 'critical';
 };
 
 export type UtxoData = {
