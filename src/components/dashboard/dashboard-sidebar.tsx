@@ -8,8 +8,6 @@ import {
   GanttChartSquare,
   Scale,
   ShieldCheck,
-  Settings,
-  LifeBuoy,
   AlertTriangle,
 } from 'lucide-react';
 
@@ -20,12 +18,6 @@ const navItems = [
   { href: '/dashboard/rules-validation', label: 'Rules & Validation', icon: ShieldCheck },
   { href: '/dashboard/anomaly-detection', label: 'Anomaly Detection', icon: AlertTriangle },
 ];
-
-const bottomNavItems = [
-    { href: '/dashboard/settings', label: 'Settings', icon: Settings },
-    { href: '/dashboard/support', label: 'Support', icon: LifeBuoy },
-];
-
 
 const NavLink = ({ item }: { item: { href: string; label: string; icon: React.ElementType } }) => {
   const pathname = usePathname();
@@ -53,11 +45,6 @@ export function DashboardSidebar() {
       <nav className="flex flex-col gap-1 p-4 font-medium flex-1">
         {navItems.map((item) => <NavLink key={item.href} item={item} />)}
       </nav>
-      <div className="mt-auto p-4">
-         <nav className="flex flex-col gap-1 font-medium">
-            {bottomNavItems.map((item) => <NavLink key={item.href} item={item} />)}
-        </nav>
-      </div>
     </aside>
   );
 }
