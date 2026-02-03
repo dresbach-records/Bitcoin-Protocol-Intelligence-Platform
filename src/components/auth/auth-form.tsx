@@ -14,7 +14,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
-import { Bitcoin } from 'lucide-react';
+import { Bitcoin, Loader } from 'lucide-react';
+import { signIn, signUp } from '@/firebase/auth';
+import { useToast } from '@/hooks/use-toast';
 
 interface AuthFormProps {
   type: 'login' | 'signup';
@@ -25,21 +27,28 @@ export function AuthForm({ type }: AuthFormProps) {
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
+  const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
-    // Development-only: Bypass real authentication and redirect on submit.
-    // In a real app, you would call your backend API here.
-    setTimeout(() => {
-      if (email && password) {
-        router.push('/dashboard');
+    try {
+      if (type === 'login') {
+        await signIn(email, password);
       } else {
-        // Simple validation: stay on page if fields are empty
-        setLoading(false);
+        await signUp(email, password);
       }
-    }, 500);
+      router.push('/dashboard');
+    } catch (error: any) {
+      console.error(error);
+      toast({
+        variant: 'destructive',
+        title: 'Authentication Failed',
+        description: error.message || 'An unexpected error occurred.',
+      });
+      setLoading(false);
+    }
   };
 
   const title = type === 'login' ? 'Log in to BPIP' : 'Create an Account';
@@ -74,6 +83,7 @@ export function AuthForm({ type }: AuthFormProps) {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={loading}
             />
           </div>
           <div className="space-y-2">
@@ -84,9 +94,11 @@ export function AuthForm({ type }: AuthFormProps) {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              disabled={loading}
             />
           </div>
           <Button type="submit" className="w-full" disabled={loading}>
+            {loading && <Loader className="mr-2 h-4 w-4 animate-spin" />}
             {loading ? 'Processing...' : buttonText}
           </Button>
         </form>
